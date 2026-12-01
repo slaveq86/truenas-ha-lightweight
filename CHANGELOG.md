@@ -8,6 +8,8 @@ new version heading, tags it and publishes a GitHub release. If Unreleased is em
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-01
+
 ### Changed
 
 - The manifest lists Marketplace categories (*Computers & network → NAS & servers* and *Monitoring*), so the

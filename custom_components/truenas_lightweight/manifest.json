@@ -18,5 +18,5 @@
     "custom_components.truenas_lightweight"
   ],
   "requirements": [],
-  "version": "0.3.1"
+  "version": "0.3.2"
 }
