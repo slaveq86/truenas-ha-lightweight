@@ -8,6 +8,10 @@ new version heading, tags it and publishes a GitHub release. If Unreleased is em
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
+- chore: bump dev dependencies to latest Home Assistant (#23)
+
 ## [0.3.0] - 2026-10-02
 
 ### Added
