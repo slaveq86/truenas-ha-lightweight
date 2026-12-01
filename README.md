@@ -104,7 +104,7 @@ update, CPU/memory/disk gauges and graphs, and compact lists of pools, disks, ne
 memory, version, updates), services and rsync/snapshot tasks that pick up new items automatically. It is laid out as
 three independent columns, so a long alert or disk list doesn't leave gaps next to it; the alert and task lists are
 capped (problems first). The disk temperature and network graphs need the
-[auto-entities](https://github.com/thomasloven/lovelace-auto-entities) card (HACS → Frontend). Host entity ids assume the hostname `truenas`; find/replace `sensor.truenas_` and
+[auto-entities](https://github.com/thomasloven/lovelace-auto-entities) card (Marketplace, or HACS → Frontend before 2026.11). Host entity ids assume the hostname `truenas`; find/replace `sensor.truenas_` and
 `binary_sensor.truenas_` if yours differs. Paste it via a new dashboard's **Edit → ⋮ → Raw configuration editor**.
 
 ## Creating a read-only API key
@@ -119,7 +119,18 @@ capped (problems first). The disk temperature and network graphs need the
 
 ## Installation
 
-### HACS (custom repository)
+### Marketplace (Home Assistant 2026.11+)
+
+Since 2026.11, HACS is built into Home Assistant as the **Marketplace**. Anything installed through HACS before stays
+installed and keeps getting updates.
+
+1. Open **Settings → Marketplace** and add `https://github.com/slaveq86/truenas-ha-lightweight` as a custom repository
+   of type *Integration*.
+2. Install **TrueNAS Lightweight**. A first install loads without a restart; when an update needs one, the Marketplace
+   raises a repair with a restart button.
+3. **Settings → Devices & services → Add integration → TrueNAS Lightweight**.
+
+### HACS (Home Assistant before 2026.11)
 
 1. HACS → ⋮ → **Custom repositories** → add `https://github.com/slaveq86/truenas-ha-lightweight` as *Integration*.
 2. Install **TrueNAS Lightweight**, restart Home Assistant.

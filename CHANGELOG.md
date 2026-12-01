@@ -8,6 +8,12 @@ new version heading, tags it and publishes a GitHub release. If Unreleased is em
 
 ## [Unreleased]
 
+### Changed
+
+- The manifest lists Marketplace categories (*Computers & network → NAS & servers* and *Monitoring*), so the
+  integration is listed there once it's in the Home Assistant Marketplace catalog.
+- README: installation via the Home Assistant Marketplace (2026.11+); the HACS steps stay for older versions.
+
 ## [0.3.1] - 2026-12-01
 
 - chore: bump dev dependencies to latest Home Assistant (#23)

@@ -1,6 +1,10 @@
 {
   "domain": "truenas_lightweight",
   "name": "TrueNAS Lightweight",
+  "categories": [
+    "computers_network.nas_servers",
+    "computers_network.monitoring"
+  ],
   "codeowners": [
     "@slaveq86"
   ],
