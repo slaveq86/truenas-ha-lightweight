@@ -13,7 +13,7 @@ Read-only Home Assistant custom integration (domain `truenas_lightweight`) for T
 ```bash
 scripts/setup          # pip install -r requirements_dev.txt + pre-commit install
 ruff check . && ruff format --check .
-pytest                 # asyncio_mode=auto, Python 3.13
+pytest                 # asyncio_mode=auto, Python 3.14 (dev/CI; the integration itself still targets 3.13)
 scripts/develop        # local HA instance for manual testing
 ```
 

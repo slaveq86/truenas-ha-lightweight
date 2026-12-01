@@ -342,7 +342,7 @@ async def test_realtime_resubscribe(
 async def test_child_devices(hass: HomeAssistant, mock_client: AsyncMock, mock_config_entry: MockConfigEntry) -> None:
     await _setup(hass, mock_config_entry)
     devices = dr.async_get(hass)
-    host = devices.async_get_device({(DOMAIN, HOST_ID)})
+    host = devices.async_get_device_by_identifier((DOMAIN, HOST_ID), mock_config_entry.entry_id)
     assert host.name == "truenas"
     # Hardware details from DMI.
     # "Rev X.0x" is ASUS's placeholder revision and is left out.
@@ -413,7 +413,7 @@ async def test_remove_stale_pool_device(
 
     async def removable(ident: str) -> bool:
         return await async_remove_config_entry_device(
-            hass, mock_config_entry, devices.async_get_device({(DOMAIN, ident)})
+            hass, mock_config_entry, devices.async_get_device_by_identifier((DOMAIN, ident), mock_config_entry.entry_id)
         )
 
     assert not await removable(f"{HOST_ID}_pool_backup")
