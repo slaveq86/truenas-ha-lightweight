@@ -11,6 +11,7 @@ import aiohttp
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
+from homeassistant.util.async_ import get_scheduled_timer_handles
 
 from custom_components.truenas_lightweight.api import (
     TrueNASAuthError,
@@ -128,6 +129,20 @@ async def fake(socket_enabled: None) -> AsyncGenerator[tuple[FakeTrueNAS, str]]:
 async def session() -> AsyncGenerator[aiohttp.ClientSession]:
     async with aiohttp.ClientSession() as session:
         yield session
+
+
+@pytest.fixture(autouse=True)
+async def drop_closed_ws_heartbeats(verify_cleanup: None) -> AsyncGenerator[None]:
+    """Cancel heartbeat timers of already-closed WebSockets before verify_cleanup looks for lingering timers.
+
+    aiohttp 3.14.5 re-arms the heartbeat when the server's close frame arrives during close(); the timer fires once,
+    finds the socket closed and stops, so it's harmless. Only those timers are dropped: any other one still fails.
+    """
+    yield
+    for handle in get_scheduled_timer_handles(asyncio.get_running_loop()):
+        owner = getattr(handle._callback, "__self__", None)
+        if isinstance(owner, aiohttp.ClientWebSocketResponse) and owner.closed:
+            handle.cancel()
 
 
 async def test_fetch_all(fake: tuple[FakeTrueNAS, str], session: aiohttp.ClientSession) -> None:
